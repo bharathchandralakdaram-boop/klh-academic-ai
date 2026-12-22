@@ -1,0 +1,31 @@
+PASS 1: What is the minimum attendance needed for course promotion and to write the semester-end exam?
+        C039@12(17.1) C045@13(14.5) C044@13(13.6) C105@28(11.2) C072@19(9.2) C046@13(9.1) C049@14(9.0) C052@15(8.4) C018@7(7.2)
+PASS 2: I have 78% attendance because of a medical emergency. Can I write the semester-end exam, what must I do, and will I get attendance marks?
+        C039@12(17.2) C040@12(15.0) C045@13(13.9) C051@15(11.2) C052@15(10.4) C046@13(10.0) C049@14(9.1) C105@28(9.0) C043@13(8.1)
+PASS 3: In the College of Engineering, how are marks split between Semester-In and Semester-End evaluation, and what is needed to pass?
+        C046@13(18.5) C047@14(13.1) C049@14(14.2) C048@14(12.8) C095@25(8.0) C068@18(6.9) C053@15(6.6) C058@16(6.3) C040@12(6.1)
+PASS 4: Under absolute grading, what letter grade and grade point does 72% get? When can relative grading be used?
+        C058@16(21.0) C059@16(19.5) C057@16(15.2) C055@16(13.6) C056@16(13.4) C096@25(12.5) C088@23(9.2) C069@18(8.1) C092@24(5.9)
+PASS 5: What are the conditions for First Class with Distinction, and does taking a supplementary exam affect it?
+        C066@18(16.7) C034@11(10.3) C065@17(9.8) C035@11(12.5) C049@14(7.4) C102@27(7.2) C046@13(7.0) C048@14(6.2) C081@22(5.7)
+PASS 6: Who is eligible for a betterment exam, and how does it affect an Honors degree?
+        C064@17(16.5) C010@4(6.3) C011@5(8.1) C045@13(8.2) C027@9(7.6) C066@18(6.7) C006@4(6.3) C071@19(6.1) C028@10(5.9)
+PASS 7: What is the maximum number of credits I can register for in a regular semester and in the summer term?
+        C018@7(23.7) C028@10(12.0) C015@6(11.4) C107@29(11.2) C007@4(10.3) C100@26(8.7) C103@27(8.6) C099@26(8.3) C091@24(8.1)
+PASS 8: What is the difference between a Minor degree and a Double Major in additional credits required?
+        C012@5(23.8) C013@5(13.4) C028@10(15.8) C071@19(15.3) C010@4(14.4) C011@5(13.5) C093@24(13.0) C025@9(12.9) C068@18(9.9)
+PASS 9: What are the penalties for copying from unauthorised material and for impersonation in an examination?
+        C080@21(23.2) C082@22(14.7) C081@22(14.2) C083@22(8.1) C062@17(7.0) C084@22(6.6)
+PASS 10: Can I change my branch? Who is eligible, and from which semester does the change take effect?
+        C032@11(17.5) C031@10(16.1) C068@18(10.0) C090@23(9.6) C105@28(9.0) C070@19(8.7) C069@18(8.4) C066@18(6.6) C015@6(5.1)
+PASS 11: How long do I have to add or drop a class?
+        C014@6(12.0) C013@5(7.9) C012@5(7.4) C034@11(6.4) C029@10(4.8) C091@24(3.5) C038@12(3.3) C057@16(3.3) C063@17(3.3)
+REVIEW: What is the policy for disabled students in hostel rooms? — related evidence may be retrieved; live LLM must abstain for uncovered details.
+PASS 13: What is the capital of France?
+        
+PASS 14: What is the weather in Hyderabad tomorrow?
+        
+PASS 15: How do I make chocolate cake?
+        
+Retrieval/scope checks: 14/14
+PASS: unknown source rejected

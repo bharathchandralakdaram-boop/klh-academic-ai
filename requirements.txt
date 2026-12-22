@@ -1,0 +1,3 @@
+# Required only when re-indexing the supplied PDF.
+PyMuPDF>=1.24,<2
+pdfplumber>=0.11,<1

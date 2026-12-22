@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Ask academic regulations questions with traceable document citations."><title>KLH Academic AI | Regulations Assistant</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="brand-icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="m5 15 15-8 15 8-15 8-15-8Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M11 19v9c5 5 13 5 18 0v-9M35 15v10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></div><div><strong>KLH Academic AI</strong><small>REGULATIONS ASSISTANT</small></div></div>
+ <button class="new-chat" id="newChat"><span>＋</span> New conversation</button>
+ <div class="nav-label">WORKSPACE</div>
+ <nav aria-label="Main navigation">
+ <button class="nav active" data-view="chat"><span class="nav-icon">◫</span> Ask assistant</button>
+ <button class="nav" data-view="sources"><span class="nav-icon">▤</span> Source library</button>
+ <button class="nav" data-view="tests"><span class="nav-icon">✓</span> Test queries <span class="nav-count">10</span></button>
+ </nav>
+ <div class="nav-label history-label">RECENT QUESTIONS</div><div id="history" class="history"><div class="muted small">Your questions will appear here.</div></div>
+ <div class="sidebar-bottom">
+  <div class="doc-status"><div class="status-dot"></div><div><b>Document indexed</b><span id="indexStats">Loading source…</span></div></div>
+  <button class="nav settings-button" id="openSettings"><span class="nav-icon">⚙</span> Model settings</button>
+  <div class="event">GENesis AI 1.0 Hackathon</div>
+ </div>
+</aside>
+<main class="main">
+ <header class="topbar"><div class="header-left"><button class="mobile-menu" id="menu" aria-label="Toggle navigation">☰</button><div><span class="crumb">Academic rules</span><span class="slash"> / </span><strong id="viewTitle">Assistant</strong></div></div><button class="model-status" id="statusButton"><span class="status-dot amber"></span><span id="modelLabel">Evidence mode</span><span class="chevron">⌄</span></button></header>
+ <section id="chatView" class="view chat-view">
+  <div class="chat-scroll" id="chatScroll">
+   <div class="welcome" id="welcome">
+    <div class="hero-kicker"><span class="status-dot"></span> Y25 B.TECH. REGULATIONS</div>
+    <h1>Find the rule.<br><span>Know your next step.</span></h1>
+    <p class="hero-copy">Ask about academic requirements in plain English. Explore grounded answers and verify the exact sections of your regulations.</p>
+    <div class="quick-label">Explore common topics</div>
+    <div class="quick-grid">
+     <button class="quick" data-prompt="What is the minimum attendance needed for course promotion and to write the semester-end exam?"><span class="quick-icon">◷</span><b>Attendance</b><small>Eligibility, condonation & marks</small></button>
+     <button class="quick" data-prompt="Under absolute grading, what letter grade and grade point does 72% get? When can relative grading be used?"><span class="quick-icon">▥</span><b>Grading</b><small>Grade points & evaluation</small></button>
+     <button class="quick" data-prompt="Who is eligible for a betterment exam, and how does it affect an Honors degree?"><span class="quick-icon">▧</span><b>Examinations</b><small>Betterment & supplementary</small></button>
+     <button class="quick" data-prompt="What is the maximum number of credits I can register for in a regular semester and in the summer term?"><span class="quick-icon">▦</span><b>Registration</b><small>Credits, semesters & course load</small></button>
+    </div>
+    <div class="welcome-source"><span class="file-symbol">PDF</span><div><b>KLH_Document.pdf</b><small>Y25 B.Tech. Artificial Intelligence and Data Science</small></div><a href="KLH_Document.pdf" target="_blank" rel="noopener">View document</a></div>
+   </div>
+   <div id="messages" class="messages" aria-live="polite"></div>
+  </div>
+  <div class="composer-wrap"><form class="composer" id="askForm"><label class="sr-only" for="question">Ask a question</label><textarea id="question" rows="1" placeholder="Ask a question about your academic rules…" required maxlength="2000"></textarea><button id="send" class="send" type="submit" aria-label="Send question"><svg viewBox="0 0 24 24" fill="none"><path d="M12 19V5m-6 6 6-6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form><p class="composer-note"><span id="composerMode">Evidence mode · connect an LLM for generated answers</span><span>Answers use only the provided document.</span></p></div>
+ </section>
+ <section id="sourcesView" class="view page-view" hidden><div class="page-heading"><p class="eyebrow">KNOWLEDGE BASE</p><h1>Source library</h1><p>Explore the source document and its searchable text and tables.</p></div><div class="source-summary"><span class="file-symbol">PDF</span><div><b>KLH_Document.pdf</b><small>28 PDF pages · printed pages 2–29</small></div><a class="secondary" href="KLH_Document.pdf" target="_blank" rel="noopener">Open original PDF</a></div><label for="sourceSearch" class="field-label">Search indexed passages</label><input class="field" id="sourceSearch" placeholder="Search for a section or keyword…"><div id="sourceList" class="source-list"></div></section>
+ <section id="testsView" class="view page-view" hidden><div class="page-heading"><p class="eyebrow">HACKATHON VALIDATION</p><h1>Test queries</h1><p>Try all 10 official questions. Each answer runs retrieval and, when connected, the language model in real time.</p></div><div class="test-toolbar"><div><b id="testProgress">10 official queries</b><small>Retrieval coverage checks required source pages; judges assess answer quality.</small></div><button id="runTests" class="primary">Run all 10</button></div><div id="testList" class="test-list"></div></section>
+</main>
+</div>
+<dialog id="settingsDialog" class="settings">
+ <form id="settingsForm"><div class="dialog-head"><div><h2>Model settings</h2><p>Connect a language model for generated, cited answers.</p></div><button type="button" class="close" id="closeSettings" aria-label="Close settings">×</button></div>
+ <label class="field-label" for="provider">Provider</label><select class="field" id="provider"><option value="evidence">Evidence mode (no API key)</option><option value="gemini">Google Gemini API</option><option value="openai">OpenAI API</option><option value="local">Local server / Ollama</option></select>
+ <div id="apiFields" hidden><label class="field-label" for="apiKey">API key</label><input type="password" id="apiKey" class="field" autocomplete="off" placeholder="Enter your own API key"><label class="field-label" for="model">Model</label><input class="field" id="model" placeholder="Model name"><p class="small muted">The key stays in this tab's memory and is sent only to the selected provider over HTTPS. It is never saved. Your question and up to nine source passages are also sent to that provider to produce an answer. Provider usage may incur charges.</p></div>
+ <div id="localFields" hidden><p class="small muted">Run the included local server and configure an environment key or local Ollama model. This option is intended for the localhost version.</p></div>
+ <div class="notice">In evidence mode, the portal retrieves and displays source passages rather than generating an LLM answer. Connect a model for the full RAG workflow.</div>
+ <button type="submit" class="primary save-settings">Save settings</button>
+ </form>
+</dialog>
+<dialog id="sourceDialog" class="source-dialog"><div class="dialog-head"><div><p class="eyebrow">SOURCE PASSAGE</p><h2 id="sourceTitle"></h2><p id="sourceMeta"></p></div><button class="close" id="closeSource" aria-label="Close source">×</button></div><div id="sourceText" class="source-text"></div><a class="primary" id="pdfLink" href="KLH_Document.pdf" target="_blank" rel="noopener">Open page in PDF</a></dialog>
+<div id="toast" class="toast" hidden role="status"></div>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
